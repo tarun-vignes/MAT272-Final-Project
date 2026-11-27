@@ -691,3 +691,166 @@ hist(BootMeanDiff,
      cex.main = 1.4,
      cex.lab = 1.3,
      cex.axis = 1.2)
+
+
+
+############################################################
+## SECTION 4 - CORRELATION AND REGRESSION
+## Engine Displacement vs Combined MPG
+############################################################
+
+
+############################################################
+## 4.1 Variables
+##
+## Explanatory Variable (X): Engine Displacement (Liters)
+## Response Variable (Y): Combined MPG
+############################################################
+
+X <- D$Displacement_L
+Y <- D$CombinedMPG
+
+
+############################################################
+## 4.2 Summary Statistics
+############################################################
+
+# Engine Displacement
+summary(X)
+sd(X)
+length(X)
+
+# Combined MPG
+summary(Y)
+sd(Y)
+length(Y)
+
+
+############################################################
+## 4.3 Scatterplot
+## Engine Displacement vs Combined MPG
+############################################################
+
+windows(width = 10, height = 7)
+
+plot(X, Y,
+     main = "Engine Displacement vs Combined MPG",
+     xlab = "Engine Displacement (Liters)",
+     ylab = "Combined MPG",
+     pch = 19)
+
+
+############################################################
+## 4.4 Correlation
+############################################################
+
+# Sample correlation coefficient
+cor(X, Y)
+
+# Test for population correlation
+# H0: rho = 0
+# Ha: rho != 0
+
+cor.test(X, Y,
+         alternative = "two.sided",
+         conf.level = 0.95)
+
+
+############################################################
+## 4.5 Simple Linear Regression
+## Predict Combined MPG using Engine Displacement
+############################################################
+
+fit <- lm(CombinedMPG ~ Displacement_L, data = D)
+
+# Complete regression output
+summary(fit)
+
+# Regression coefficients
+coef(fit)
+
+
+############################################################
+## 4.6 Scatterplot with Regression Line
+############################################################
+
+windows(width = 10, height = 7)
+
+plot(D$Displacement_L,
+     D$CombinedMPG,
+     main = "Combined MPG vs Engine Displacement with Regression Line",
+     xlab = "Engine Displacement (Liters)",
+     ylab = "Combined MPG",
+     pch = 19)
+
+abline(fit,
+       col = "red",
+       lwd = 2)
+
+
+############################################################
+## 4.7 R-Squared
+############################################################
+
+summary(fit)$r.squared
+
+summary(fit)$adj.r.squared
+
+
+############################################################
+## 4.8 Test of Regression Slope
+##
+## H0: beta1 = 0
+## Ha: beta1 != 0
+##
+## The t-statistic and p-value are shown in summary(fit)
+############################################################
+
+summary(fit)
+
+
+############################################################
+## 4.9 ANOVA Table
+############################################################
+
+anova(fit)
+
+
+############################################################
+## 4.10 Residuals and Diagnostic Plots
+############################################################
+
+# Residual values
+resid(fit)
+
+# Predicted values
+fitted(fit)
+
+# Residuals vs Fitted
+windows(width = 10, height = 7)
+
+plot(fitted(fit),
+     resid(fit),
+     main = "Residuals vs Fitted Values",
+     xlab = "Fitted Combined MPG",
+     ylab = "Residuals",
+     pch = 19)
+
+abline(h = 0,
+       col = "red",
+       lwd = 2)
+
+
+############################################################
+## 4.11 Standard Regression Diagnostic Plots
+############################################################
+
+windows(width = 10, height = 7)
+
+par(mfrow = c(2, 2))
+plot(fit)
+
+# Return to normal single-plot layout
+par(mfrow = c(1, 1))
+
+
