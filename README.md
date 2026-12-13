@@ -1,30 +1,34 @@
 # MAT 272 Final Project
 
-A statistical analysis of fuel economy using a sample of 500 gasoline vehicles from EPA data. The project explores how combined miles per gallon (MPG) relates to drive type, transmission, fuel grade, and engine displacement.
+A statistical study of fuel economy in a sample of 500 gasoline vehicles, examining combined MPG alongside drive type, transmission, fuel grade, and engine displacement.
 
-## Analysis overview
+## Final submission
 
-- **Descriptive statistics:** Summaries and visualizations of combined MPG, engine displacement, and vehicle categories.
-- **Group comparisons:** Fuel economy comparisons by front-wheel drive (FWD) versus rear-wheel drive (RWD), automatic versus manual transmission, and regular versus premium fuel.
-- **Statistical inference:** A confidence interval for mean MPG, a two-sample t-test for FWD versus RWD, and bootstrap confidence intervals.
-- **Correlation and regression:** A linear model predicting combined MPG from engine displacement, with correlation tests and residual diagnostics.
+The [Submission](./Submission) folder contains the completed project:
 
-## Project files
+- [Final report](./Submission/Final%20Project%20-%20Fuel%20Economy%20of%20Gasoline%20Vehicles.pdf)
+- [Poster (PDF)](./Submission/Final%20Project%20Poster.pdf) and [PowerPoint](./Submission/Final%20Project%20Poster.pptx)
+- [R analysis code](./Submission/Project.R)
+- [Vehicle dataset](./Submission/EPA_Gasoline_FWD_RWD_Sample500.csv)
 
-- [Project.R](./Project.R) — R code for the analysis and plots.
-- [EPA_Gasoline_FWD_RWD_Sample500.csv](./EPA_Gasoline_FWD_RWD_Sample500.csv) — Dataset used in the project.
-- [Section 1](./Final_Project_Section1.docx), [Section 2](./Final_Project_Section2.docx), [Section 3](./Final_Project_Section3.docx), and [Section 4](./Final_Project_Section4.pdf) — Written project reports.
+The analysis includes descriptive statistics and plots, group comparisons, t-tests and bootstrap confidence intervals, and correlation and linear regression with diagnostic plots.
 
-## Running the analysis
+## Section branches
 
-1. Open R or RStudio on Windows. The script uses Windows graphics windows for some plots.
-2. Install the required packages once:
+Earlier project stages are preserved separately:
 
-   ```r
-   install.packages(c("mosaic", "lessR"))
-   ```
+- [Section 1](https://github.com/tarun-vignes/MAT272-Final-Project/tree/section-1)
+- [Section 2](https://github.com/tarun-vignes/MAT272-Final-Project/tree/section-2)
+- [Section 3](https://github.com/tarun-vignes/MAT272-Final-Project/tree/section-3)
+- [Section 4](https://github.com/tarun-vignes/MAT272-Final-Project/tree/section-4)
 
-3. Set your working directory to this project folder so R can find the CSV file.
-4. Open `Project.R` and run it section by section to view the statistics and plots.
+Each branch contains its section report, dataset, and the analysis code available at that stage.
 
-The script leaves the original CSV unchanged. Bootstrap results may vary slightly between runs because resampling is random.
+## Run the analysis
+
+1. Open R or RStudio on Windows; some plots use Windows graphics devices.
+2. Install `mosaic` with `install.packages("mosaic")`.
+3. Set the working directory to the `Submission` folder.
+4. Open `Project.R` and run the code section by section.
+
+The original CSV is unchanged by the script. Bootstrap results may vary slightly between runs.
