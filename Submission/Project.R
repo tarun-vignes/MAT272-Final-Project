@@ -1,44 +1,17 @@
 ##################################################
 ## MAT 272 FINAL PROJECT
-## Sections 2-4 - Descriptive Statistics, Inference, and Regression
+## Section 2 - Graphical Display and Summary Statistics
 ##################################################
 
 ## Load packages
-if (!requireNamespace("mosaic", quietly = TRUE)) {
-  stop('Install the required package first: install.packages("mosaic")')
-}
 library(mosaic)
-
-## Use RStudio's Plots pane or the default graphics device on Mac/Windows.
-## Terminal runs collect all figures into one PDF in the working directory.
-project_pdf_open <- FALSE
-new_plot <- function(width = 7, height = 5) {
-  if (!interactive()) {
-    if (!project_pdf_open) {
-      grDevices::pdf("Project-plots.pdf", width = 10, height = 7,
-                     onefile = TRUE)
-      project_pdf_open <<- TRUE
-    }
-  } else if (Sys.getenv("RSTUDIO") != "1") {
-    grDevices::dev.new(width = width, height = height)
-  }
-}
-
-## Keep jittered plots and bootstrap intervals reproducible.
-set.seed(272)
+# library(lessR)
 
 ##################################################
 ## Import the ORIGINAL dataset
 ##################################################
 
-data_file <- "EPA_Gasoline_FWD_RWD_Sample500.csv"
-if (!file.exists(data_file)) {
-  stop("Dataset not found. Set the working directory to the Submission folder.")
-}
-D <- read.csv(data_file)
-stopifnot(nrow(D) == 500L, !anyDuplicated(D$VehicleID),
-          all(is.finite(D$CombinedMPG)),
-          all(is.finite(D$Displacement_L)))
+D <- read.csv("EPA_Gasoline_FWD_RWD_Sample500.csv")
 
 ## Check the dataset
 head(D)
@@ -107,7 +80,7 @@ summary(D$CombinedMPG)
 ## Dot Plot - Combined MPG
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 dotPlot(
   D$CombinedMPG,
@@ -121,7 +94,7 @@ dotPlot(
 ## Histogram - Combined MPG
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 hist(
   D$CombinedMPG,
@@ -136,7 +109,7 @@ hist(
 ## Boxplot - Combined MPG
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 boxplot(
   D$CombinedMPG,
@@ -165,7 +138,7 @@ summary(D$Displacement_L)
 ## Dot Plot - Engine Displacement
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 dotPlot(
   D$Displacement_L,
@@ -179,7 +152,7 @@ dotPlot(
 ## Histogram - Engine Displacement
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 hist(
   D$Displacement_L,
@@ -194,7 +167,7 @@ hist(
 ## Boxplot - Engine Displacement
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 boxplot(
   D$Displacement_L,
@@ -233,7 +206,7 @@ drive_table
 ## Bar Chart - Drive Type
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 barplot(
   drive_percent,
@@ -255,7 +228,7 @@ drive_labels <- paste(
   sep = " "
 )
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 pie(
   drive_count,
@@ -289,7 +262,7 @@ trans_table
 ## Bar Chart - Transmission Type
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 barplot(
   trans_percent,
@@ -311,7 +284,7 @@ trans_labels <- paste(
   sep = " "
 )
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 pie(
   trans_count,
@@ -344,7 +317,7 @@ fuel_table
 ## Bar Chart - Fuel Type
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 barplot(
   fuel_percent,
@@ -366,7 +339,7 @@ fuel_labels <- paste(
   sep = " "
 )
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 pie(
   fuel_count,
@@ -397,7 +370,7 @@ tapply(D$CombinedMPG, D$DriveType, summary)
 ## Combined MPG by Drive Type
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 boxplot(
   CombinedMPG ~ DriveType,
@@ -413,7 +386,7 @@ boxplot(
 ## Combined MPG by Drive Type
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 stripchart(
   CombinedMPG ~ DriveType,
@@ -432,7 +405,7 @@ stripchart(
 ## Combined MPG by Drive Type
 ##################################################
 
-new_plot(width = 9, height = 5)
+dev.new(width = 9, height = 5)
 
 par(mfrow = c(1, 2))
 
@@ -483,7 +456,7 @@ tapply(D$CombinedMPG, D$TransmissionType, summary)
 ## Combined MPG by Transmission Type
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 boxplot(
   CombinedMPG ~ TransmissionType,
@@ -499,7 +472,7 @@ boxplot(
 ## Combined MPG by Transmission Type
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 stripchart(
   CombinedMPG ~ TransmissionType,
@@ -518,7 +491,7 @@ stripchart(
 ## Combined MPG by Transmission Type
 ##################################################
 
-new_plot(width = 9, height = 5)
+dev.new(width = 9, height = 5)
 
 par(mfrow = c(1, 2))
 
@@ -570,7 +543,7 @@ tapply(D_fuel$CombinedMPG, D_fuel$FuelGrade, summary)
 ## Combined MPG by Fuel Type
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 boxplot(
   CombinedMPG ~ FuelGrade,
@@ -586,7 +559,7 @@ boxplot(
 ## Combined MPG by Fuel Type
 ##################################################
 
-new_plot(width = 7, height = 5)
+dev.new(width = 7, height = 5)
 
 stripchart(
   CombinedMPG ~ FuelGrade,
@@ -605,7 +578,7 @@ stripchart(
 ## Combined MPG by Fuel Type
 ##################################################
 
-new_plot(width = 9, height = 5)
+dev.new(width = 9, height = 5)
 
 par(mfrow = c(1, 2))
 
@@ -675,7 +648,7 @@ for(i in 1:B){
 
 quantile(BootMean, c(.025, .975))
 
-new_plot(width = 10, height = 7)
+windows(width = 10, height = 7)
 
 hist(BootMean,
      main = "Bootstrap Distribution of Mean Combined MPG",
@@ -708,7 +681,7 @@ for(i in 1:B){
 
 quantile(BootMeanDiff, c(.025, .975))
 
-new_plot(width = 10, height = 7)
+windows(width = 10, height = 7)
 
 hist(BootMeanDiff,
      main = "Bootstrap Distribution of FWD - RWD Mean MPG",
@@ -758,7 +731,7 @@ length(Y)
 ## Engine Displacement vs Combined MPG
 ############################################################
 
-new_plot(width = 10, height = 7)
+windows(width = 10, height = 7)
 
 plot(X, Y,
      main = "Engine Displacement vs Combined MPG",
@@ -801,7 +774,7 @@ coef(fit)
 ## 4.6 Scatterplot with Regression Line
 ############################################################
 
-new_plot(width = 10, height = 7)
+windows(width = 10, height = 7)
 
 plot(D$Displacement_L,
      D$CombinedMPG,
@@ -854,7 +827,7 @@ resid(fit)
 fitted(fit)
 
 # Residuals vs Fitted
-new_plot(width = 10, height = 7)
+windows(width = 10, height = 7)
 
 plot(fitted(fit),
      resid(fit),
@@ -872,7 +845,7 @@ abline(h = 0,
 ## 4.11 Standard Regression Diagnostic Plots
 ############################################################
 
-new_plot(width = 10, height = 7)
+windows(width = 10, height = 7)
 
 par(mfrow = c(2, 2))
 plot(fit)
@@ -881,9 +854,3 @@ plot(fit)
 par(mfrow = c(1, 1))
 
 
-
-## Finish the PDF when running without an interactive graphics window.
-if (project_pdf_open) {
-  grDevices::dev.off()
-  message("Plots saved to Project-plots.pdf in ", getwd())
-}
